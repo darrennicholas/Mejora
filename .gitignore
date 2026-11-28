@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.angular/
+.env
+.env.*
+!.env.example
+*.exe
+
+reference/
+frontend/.playwright-cli/
+postgresql.log
+.codex-test-data/
+codex-test-postgres.log
+
+
+# Local runtime logs and development credentials
+*.log
+backend/start-local.ps1

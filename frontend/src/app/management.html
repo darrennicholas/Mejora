@@ -1,0 +1,598 @@
+<div class="management">
+  <svg class="management-icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-3l2 1M4 17l2 1a8 8 0 0 0 13-3"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></symbol><symbol id="i-delete" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h12l3 3v15H4V3h1ZM8 3v6h8V3M8 21v-8h8v8"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3m-6 3h7"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6M14 8l4 4-4 4m4-4H8"/></symbol></svg>
+  @if (checking) {
+    <div class="manage-login panel">Checking session…</div>
+  } @else if (!authenticated) {
+    <div class="manage-login panel">
+      <div class="login-header">
+      <a class="brand" routerLink="/">Mejora<span>.</span></a>
+      <a class="login-back" routerLink="/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</a>
+      </div>
+      <h1>Welcome back</h1>
+      <p>Unlock the restaurant workspace.</p>
+      <form (ngSubmit)="login()">
+        <label for="password" class="label">Password</label
+        ><input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+          required
+        />
+        @if (error) {
+          <p class="error" role="alert">{{ error }}</p>
+        }
+        <button class="button full" [disabled]="busy || !password">
+          {{ busy ? 'Unlocking…' : 'Unlock workspace' }}
+        </button>
+      </form>
+
+    </div>
+  } @else {
+    <aside class="sidebar">
+      <a class="brand" routerLink="/manage/orders">Mejora<span>.</span></a>
+      <button
+        class="sidebar-toggle"
+        type="button"
+        [attr.aria-expanded]="menuOpen"
+        aria-controls="management-navigation"
+        (click)="menuOpen = !menuOpen"
+      >
+        Navigation
+      </button>
+      <nav id="management-navigation" aria-label="Management" [class.is-open]="menuOpen">
+        <a routerLink="/manage/orders" routerLinkActive="selected" (click)="menuOpen = false"
+          ><span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 9v6m4-8v8m4-5v5"/></svg></span><span>Live Orders</span></a
+        ><a routerLink="/manage/tables" routerLinkActive="selected" (click)="menuOpen = false"
+          ><span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v6h-6"/></svg></span><span>Tables &amp; QR</span></a
+        ><a routerLink="/manage/menu" routerLinkActive="selected" (click)="menuOpen = false"
+          ><span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2zM12 7v13"/></svg></span><span>Menu &amp; Catalog</span></a
+        ><a routerLink="/manage/categories" routerLinkActive="selected" (click)="menuOpen = false"
+          ><span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 7H8zM4 14h6v6H4zM17 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span><span>Category Manager</span></a
+        ><a routerLink="/manage/reports" routerLinkActive="selected" (click)="menuOpen = false"
+          ><span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16v-5m5 5V5m5 11V8m4 8v-3"/></svg></span><span>Sales &amp; Reports</span></a
+        >
+      </nav>
+      <div class="sidebar-actions">
+        <a class="chip" routerLink="/" aria-label="Switch to customer view" title="Switch to customer view">Customer view</a>
+        <button class="text-button" (click)="logout()" aria-label="Sign out" title="Sign out" >Sign out</button>
+      </div>
+    </aside>
+    <main class="manage-main">
+      <div class="manage-top">
+        <div class="management-heading"><strong class="management-title"><span>Mejora</span> <span>Menu</span> <span>Management</span></strong><svg class="management-mark" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mejora logo"><rect x="2" y="2" width="60" height="60" rx="20" fill="#a71968"/><path d="M16 44V20l16 17 16-17v24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="15" r="3" fill="#f8b9de"/></svg></div><button class="chip" (click)="load()" aria-label="Refresh" title="Refresh" >Refresh</button>
+      </div>
+      @if (error) {
+        <p class="alert error" role="alert">
+          {{ error }} <button class="text-button" (click)="error = ''" aria-label="Dismiss" title="Dismiss" >Dismiss</button>
+        </p>
+      }
+      @if (loading) {
+        <p class="loading-state" role="status" aria-live="polite">Loading restaurant data…</p>
+      }
+      @if (section === 'menu') {
+        <div class="section-heading workspace-heading catalog-heading">
+          <div>
+            <h1>Menu &amp; Food Catalog Management</h1>
+            <p>Manage your dishes, variants and availability.</p>
+          </div>
+          <a class="button" routerLink="/manage/menu/new" aria-label="Add new menu item" title="Add new menu item" >+ Add new menu item</a>
+        </div>
+        <div class="workspace-stats catalog-stats"><div class="panel"><span>Menu items</span><strong>{{ rows.length }}</strong><small>In your catalog</small></div><div class="panel"><span>Available</span><strong>{{ availableMenuCount() }}</strong><small>Ready to order</small></div><div class="panel"><span>Unavailable</span><strong>{{ rows.length - availableMenuCount() }}</strong><small>Currently hidden</small></div></div>
+        <div class="catalog-content">
+          <div class="panel order-filters workspace-filters catalog-filters">
+            <input [(ngModel)]="search" placeholder="Search menu" aria-label="Search menu" /><select
+              [(ngModel)]="menuCategory"
+              aria-label="Filter category"
+            >
+              <option value="">All categories</option>
+              @for (c of categories; track c.id) {
+                <option [value]="c.id">{{ c.name }}</option>
+              }</select
+            ><select [(ngModel)]="menuAvailability" aria-label="Filter availability">
+              <option value="">All availability</option>
+              <option value="true">Available</option>
+              <option value="false">Unavailable</option>
+            </select>
+          </div>
+          <div class="panel workspace-table-panel catalog-table"><div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item &amp; details</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Availability</th>
+                  <th>Featured</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of filtered(); track row.id) {
+                  <tr>
+                    <td>
+                      <div class="menu-item-cell">
+                        <img
+                          class="menu-thumb"
+                          [src]="row.imageUrl || foodPhoto(row.name, row.categoryName)"
+                          alt=""
+                          loading="lazy"
+                          width="52"
+                          height="52"
+                          (error)="imageError($event, row.name, row.categoryName)"
+                        />
+                        <span
+                          ><strong>{{ row.name }}</strong
+                          >@if(row.description){<small class="catalog-description">{{ row.description }}</small>}<small>{{ row.slug }}</small></span
+                        >
+                      </div>
+                    </td>
+                    <td>
+                      <span class="tag">{{ row.categoryName }}</span>
+                    </td>
+                    <td>{{ row.basePrice | currency: 'IDR' : 'symbol' : '1.0-0' : 'id' }}</td>
+                    <td>
+                      <span
+                        class="status-pill"
+                        [class.is-active]="row.isAvailable"
+                        [class.is-inactive]="!row.isAvailable"
+                      >
+                        {{ row.isAvailable ? 'Available' : 'Unavailable' }}
+                      </span>
+                    </td>
+                    <td>{{ row.isFeatured ? 'Featured' : '—' }}</td>
+                    <td>
+                      <a [routerLink]="['/manage/menu', row.id, 'edit']" aria-label="Edit" title="Edit" class="icon-action"><svg class="action-icon" aria-hidden="true"><use href="#i-edit"/></svg></a>
+                      <button class="text-button icon-action" (click)="remove('menu-items', row.id)" aria-label="Delete" title="Delete" >
+                        <svg class="action-icon" aria-hidden="true"><use href="#i-delete"/></svg>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+            @if (!filtered().length && !loading) {
+              <p class="empty">No menu items found.</p>
+            }
+          </div><div class="catalog-footer">Showing {{ filtered().length }} of {{ rows.length }} items</div></div>
+        </div>
+      }
+      @if (section === 'dish' && dish) {
+        <div class="section-heading">
+          <div>
+            <a class="chip" routerLink="/manage/menu" aria-label="Back to menu catalog" title="Back to menu catalog">← Menu catalog</a>
+            <h1>{{ id ? 'Edit' : 'Add' }} menu item</h1>
+            <p>Dish details and simple variants.</p>
+          </div>
+          <span class="record-state">{{ id ? 'Editing menu item' : 'New menu item' }}</span>
+        </div>
+        <form class="dish-form" (ngSubmit)="saveDish()">
+          <section class="panel form-grid">
+            <h2 class="span-all">Dish details</h2>
+            <label
+              >Name<input
+                name="name"
+                [(ngModel)]="dish.name"
+                (input)="generateSlug()"
+                required
+                minlength="2"
+                maxlength="120"
+            /></label>
+            <label
+              >Slug<input name="slug" [(ngModel)]="dish.slug" required maxlength="160"
+            /></label>
+            <label
+              >Category<select name="categoryId" [(ngModel)]="dish.categoryId" required>
+                <option value="">Choose a category</option>
+                @for (c of categories; track c.id) {
+                  <option [value]="c.id">{{ c.name }}</option>
+                }
+              </select></label
+            >
+            <label
+              >Base price (IDR)<input
+                name="basePrice"
+                type="text"
+                inputmode="decimal"
+                [(ngModel)]="dish.basePrice"
+                required
+            /></label>
+            <label class="span-all"
+              >Description<textarea
+                name="description"
+                [(ngModel)]="dish.description"
+                maxlength="1000"
+              ></textarea>
+            </label>
+          </section>
+          <aside class="panel dish-media">
+            <h2>Menu photo</h2>
+            <img
+              class="dish-preview"
+              [src]="dish.imageUrl || foodPhoto(dish.name, '')"
+              [alt]="dish.name ? 'Photo for ' + dish.name : 'Menu photo preview'"
+              width="640"
+              height="480"
+              (error)="imageError($event, dish.name)"
+            />
+            <label
+              >HTTPS image URL<input
+                name="imageUrl"
+                [(ngModel)]="dish.imageUrl"
+                type="url"
+                placeholder="https://…"
+            /></label>
+            <p class="helper-copy">Your uploaded or linked photo appears on the customer menu.</p>
+            <label class="check-field"
+              ><input type="checkbox" name="available" [(ngModel)]="dish.isAvailable" /> Available
+              to order</label
+            >
+            <label class="check-field"
+              ><input type="checkbox" name="featured" [(ngModel)]="dish.isFeatured" /> Show as
+              featured</label
+            >
+          </aside>
+          <section class="panel variant-editor span-all">
+            <div class="section-heading compact-heading">
+              <div>
+                <h2>Size variants</h2>
+                <p>Optional price additions for this dish.</p>
+              </div>
+              <button
+                type="button"
+                class="chip" aria-label="Add variant" title="Add variant"
+                (click)="addVariant()"
+                [disabled]="dish.variants.length >= 10"
+              >
+                + Add variant
+              </button>
+            </div>
+            @if (dish.variants.length) {
+              <div class="variant-head">
+                <span>Variant name</span><span>Additional price (IDR)</span><span>Action</span>
+              </div>
+            }
+            @for (v of dish.variants; track $index) {
+              <div class="variant-row">
+                <input
+                  [name]="'vname' + $index"
+                  [(ngModel)]="v.name"
+                  placeholder="Variant name"
+                  required
+                  maxlength="60"
+                />
+                <input
+                  [name]="'vprice' + $index"
+                  [(ngModel)]="v.additionalPrice"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="0"
+                  required
+                />
+                <button type="button" class="text-button icon-action" (click)="dish.variants.splice($index, 1)" aria-label="Remove" title="Remove" >
+                  <svg class="action-icon" aria-hidden="true"><use href="#i-delete"/></svg>
+                </button>
+              </div>
+            } @empty {
+              <p class="helper-copy">No variants. Customers order this dish at its base price.</p>
+            }
+          </section>
+          <div class="form-actions span-all">
+            <a class="chip" routerLink="/manage/menu" aria-label="Cancel" title="Cancel" >Cancel</a
+            ><button class="button" aria-label="Save menu item" title="Save menu item" [disabled]="busy">
+              {{ busy ? 'Saving…' : 'Save menu item' }}
+            </button>
+          </div>
+        </form>
+      }
+      @if (section === 'categories') {
+        <div class="section-heading workspace-heading">
+          <div>
+            <h1>Category Manager</h1>
+            <p>Organize your menu categories.</p>
+          </div>
+          <button
+            class="button"
+            (click)="category = { name: '', description: '', sortOrder: 0, isActive: true }"
+           aria-label="Add category" title="Add category" >
+            + Add category
+          </button>
+        </div>
+        <div class="workspace-stats"><div class="panel"><span>Categories</span><strong>{{ rows.length }}</strong><small>In your catalog</small></div><div class="panel"><span>Active</span><strong>{{ activeCategoryCount() }}</strong><small>Available categories</small></div><div class="panel"><span>Inactive</span><strong>{{ rows.length - activeCategoryCount() }}</strong><small>Currently hidden</small></div></div>
+        <div class="panel workspace-table-panel">
+          <div class="order-filters workspace-filters">
+            <input
+              [(ngModel)]="search"
+              placeholder="Search categories"
+              aria-label="Search categories"
+            /><select [(ngModel)]="categorySort" aria-label="Sort categories">
+              <option value="sortOrder">Display order</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Display order</th>
+                  <th>Items</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of categoryRows(); track row.id) {
+                  <tr>
+                    <td>
+                      <strong>{{ row.name }}</strong>
+                    </td>
+                    <td>{{ row.description }}</td>
+                    <td>{{ row.sortOrder }}</td>
+                    <td>{{ row.itemCount }}</td>
+                    <td>{{ row.isActive ? 'Active' : 'Inactive' }}</td>
+                    <td>
+                      <button class="text-button icon-action" (click)="category = { ...row }" aria-label="Edit" title="Edit" ><svg class="action-icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
+                      <button class="text-button icon-action" (click)="remove('categories', row.id)" aria-label="Delete" title="Delete" >
+                        <svg class="action-icon" aria-hidden="true"><use href="#i-delete"/></svg>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+            @if (!categoryRows().length && !loading) {
+              <p class="empty">No categories found.</p>
+            }
+          </div>
+        </div>
+      }
+      @if (section === 'tables') {
+        <div class="section-heading table-heading"><div><h1>Table &amp; QR Code Manager</h1><p>Manage dine-in tables and their stable QR links.</p></div><button class="button" (click)="table = { label: '', isActive: true }">+ Add new table</button></div>
+        <div class="table-metrics"><div class="panel"><span>Total tables</span><strong>{{ rows.length }}</strong><small>Tables configured</small></div><div class="panel"><span>Active tables</span><strong>{{ activeTableCount() }}</strong><small>Available for orders</small></div><div class="panel"><span>Inactive tables</span><strong>{{ rows.length - activeTableCount() }}</strong><small>Not accepting orders</small></div></div>
+        <div class="panel table-filter"><div><strong>Tables</strong><span>{{ tableRows().length }} shown</span></div><input [(ngModel)]="search" placeholder="Search table" aria-label="Search tables" /><select [(ngModel)]="tableAvailability" aria-label="Filter table status"><option value="">All statuses</option><option value="true">Active</option><option value="false">Inactive</option></select></div>
+        <div class="table-workspace"><section class="table-list"><div class="table-list-heading"><h2>Tables &amp; QR codes</h2><p>Select a table to inspect its QR code.</p></div><div class="table-cards">@for (row of tableRows(); track row.id) {<article class="panel table-card" [class.table-selected]="selectedTable?.id === row.id"><button class="table-select" (click)="selectedTableId = row.id" [attr.aria-label]="'Inspect QR for ' + row.label"><span class="table-icon"><svg class="action-icon" aria-hidden="true"><use href="#i-qr"/></svg></span><span class="table-card-name"><strong>{{ row.label }}</strong><small>QR code</small></span><span class="status-pill" [class.is-active]="row.isActive" [class.is-inactive]="!row.isActive">{{ row.isActive ? 'Active' : 'Inactive' }}</span></button><div class="table-code"><span>Public code</span><strong>{{ row.publicCode }}</strong></div><div class="table-card-actions"><button class="chip icon-action" (click)="table = { ...row }" aria-label="Edit table" title="Edit table"><svg class="action-icon" aria-hidden="true"><use href="#i-edit"/></svg></button><button class="button small icon-action" (click)="selectedTableId = row.id" aria-label="View QR" title="View QR"><svg class="action-icon" aria-hidden="true"><use href="#i-qr"/></svg></button><button class="text-button icon-action" (click)="remove('tables', row.id)" aria-label="Delete table" title="Delete table"><svg class="action-icon" aria-hidden="true"><use href="#i-delete"/></svg></button></div></article>}</div>@if (!tableRows().length && !loading) {<div class="panel empty">No tables found.</div>}</section>
+        <aside class="panel qr-inspector"><h2>QR Stand Inspector</h2>@if(selectedTable;as selected){<div class="qr-preview"><span class="qr-brand">Mejora<span>.</span></span><small>TABLE QR CODE</small><h3>{{ selected.label }}</h3><p>Scan to explore the menu and place an order.</p><img [src]="'/api/v1/manage/tables/' + selected.id + '/qr'" [alt]="'QR code for ' + selected.label" width="220" height="220"></div><div class="qr-details"><span>Status</span><strong>{{ selected.isActive ? 'Active' : 'Inactive' }}</strong><span>Public code</span><strong>{{ selected.publicCode }}</strong></div><div class="qr-actions"><a class="button full" [href]="'/api/v1/manage/tables/' + selected.id + '/qr'" download>Download QR</a><button class="chip full" (click)="copyTableLink(selected)">Copy link</button></div>}@else{<p class="helper-copy">Select a table to view its QR code.</p>}</aside></div>
+      }
+      @if (section === 'orders') {
+        <div class="section-heading kds-heading">
+          <div>
+            
+            <h1>Kitchen Order Management</h1>
+            <p>Review orders, record cash, and update their status.</p>
+          </div>
+        </div>
+        <div class="kds-metrics" aria-label="Orders on this page">
+          <div class="panel kds-metric"><span>Active orders</span><strong>{{ activeOrders() }}</strong><small>On this page</small></div>
+          <div class="panel kds-metric"><span>Pending confirmation</span><strong>{{ countStatus('PENDING') }}</strong><small>Awaiting review</small></div>
+          <div class="panel kds-metric"><span>Preparing</span><strong>{{ countStatus('PREPARING') }}</strong><small>In the kitchen</small></div>
+          <div class="panel kds-metric"><span>Ready</span><strong>{{ countStatus('READY') }}</strong><small>Ready to serve</small></div>
+        </div>
+        <div class="panel order-filters live-order-filters">
+          <select [(ngModel)]="orderStatus" aria-label="Filter status">
+            <option value="">All statuses</option>
+            @for (s of statuses; track s) {
+              <option [value]="s">{{ s }}</option>
+            }</select
+          ><select [(ngModel)]="orderTable" aria-label="Filter table">
+            <option value="">All tables</option>
+            @for (t of tables; track t.id) {
+              <option [value]="t.id">{{ t.label }}</option>
+            }</select
+          ><label>From <input type="date" [(ngModel)]="orderFrom" /></label
+          ><label>To <input type="date" [(ngModel)]="orderTo" /></label
+          ><input [(ngModel)]="search" placeholder="Find order number" aria-label="Search orders" /><button class="button small" (click)="orderPage = 1; load()" aria-label="Filter" title="Filter" >Filter</button>
+        </div>
+        <div class="kanban">
+          @for (status of statuses; track status) {
+            <section class="kanban-column" [attr.data-status]="status">
+              <h3>{{ status }} <span class="kds-count">{{ countStatus(status) }}</span></h3>
+              @for (row of filtered(); track row.id) {
+                @if (row.status === status) {
+                  <button class="order-card" (click)="showOrder(row.id)">
+                    <span class="order-card-head"><strong>{{ row.orderNumber }}</strong><span class="tag">{{ row.tableLabel }}</span></span>
+                    <p>{{ row.customerName }}</p>
+                    <strong>{{
+                      row.total | currency: 'IDR' : 'symbol' : '1.0-0' : 'id'
+                    }}</strong><small
+                      >{{ row.createdAt | date: 'short' : '+0700' : 'id' }} ·
+                      {{ row.paymentStatus }}</small
+                    ><span class="order-card-link">View order details <span aria-hidden="true">→</span></span>
+                  </button>
+                }
+              }
+            </section>
+          }
+        </div>
+        <div class="pagination">
+          <button
+            class="chip"
+            [disabled]="orderPage <= 1"
+            (click)="orderPage = orderPage - 1; load()"
+           aria-label="Previous" title="Previous" >
+            Previous</button
+          ><span>Page {{ orderPage }} of {{ orderTotalPages || 1 }}</span
+          ><button
+            class="chip" aria-label="Next" title="Next"
+            [disabled]="orderPage >= orderTotalPages"
+            (click)="orderPage = orderPage + 1; load()"
+          >
+            Next
+          </button>
+        </div>
+      }
+      @if (section === 'reports') {
+        <div class="report-header"><div><h1>Sales Reports &amp; Operations Analytics</h1><p>Review sales, orders, and popular dishes for your selected period.</p></div><div class="report-header-actions"><div class="report-presets report-controls"><button class="chip" (click)="setRange(0)">Today</button><button class="chip" (click)="setRange(6)">Last 7 days</button><button class="chip" (click)="setRange(29)">Last 30 days</button></div><div class="panel report-filter report-date-filter"><label>From<input type="date" [(ngModel)]="from" /></label><label>To<input type="date" [(ngModel)]="to" /></label><button class="button small" (click)="load()">Apply</button></div></div></div>
+        @if (report) {
+          <div class="metrics report-metrics report-summary"><div class="panel"><span class="report-metric-icon">Rp</span><small>RECORDED SALES</small><h2>{{ report.metrics.sales | currency: 'IDR' : 'symbol' : '1.0-0' : 'id' }}</h2><p>Completed and paid orders</p></div><div class="panel"><span class="report-metric-icon">✓</span><small>COMPLETED &amp; PAID</small><h2>{{ report.metrics.completedOrders }}</h2><p>Orders in this period</p></div><div class="panel"><span class="report-metric-icon">#</span><small>TOTAL ORDERS</small><h2>{{ report.metrics.totalOrders }}</h2><p>All order statuses</p></div><div class="panel"><span class="report-metric-icon">×</span><small>CANCELLED</small><h2>{{ report.metrics.cancelledOrders }}</h2><p>Orders cancelled</p></div></div>
+          <div class="report-overview"><section class="panel report-sales"><div class="report-section-heading"><div><h2>Daily Sales</h2><p>Recorded sales for the selected period.</p></div><span class="report-period">{{ from }} – {{ to }}</span></div><div class="sales-chart" role="img" aria-label="Daily sales chart">@for (row of report.trend; track row.date) {<div class="sales-column" [title]="row.date + ': ' + row.sales"><div class="sales-bar-area"><div class="sales-bar" [style.height.%]="salesWidth(row.sales)"></div></div><small>{{ row.date | date:'dd MMM' }}</small></div>} @empty {<p>No completed sales in this period.</p>}</div><div class="sales-chart-list">@for (row of report.trend; track row.date) {<div><span>{{ row.date }}</span><strong>{{ row.sales | currency:'IDR':'symbol':'1.0-0':'id' }}</strong></div>}</div></section><section class="panel report-status"><div class="report-section-heading"><div><h2>Order Status</h2><p>Orders by status in this period.</p></div></div>@for (row of report.distribution; track row.status) {<div class="report-status-row"><div><span>{{ row.status }}</span><strong>{{ row.count }}</strong></div><div class="chart-track"><div class="chart-bar" [style.width.%]="report.metrics.totalOrders ? (row.count / report.metrics.totalOrders) * 100 : 0"></div></div></div>} @empty {<p>No orders in this period.</p>}</section></div>
+          <section class="panel report-top-dishes"><div class="report-section-heading"><div><h2>Best-Selling Dishes</h2><p>Ranked by quantity ordered in this period.</p></div></div><div class="report-dish-head"><span>Dish</span><span>Quantity</span></div>@for (row of report.topItems; track row.name; let i = $index) {<div class="report-dish-row"><span class="report-rank">{{ i + 1 }}</span><img [src]="foodPhoto(row.name)" [alt]="row.name" (error)="imageError($event,row.name)" width="48" height="48"><strong>{{ row.name }}</strong><span>{{ row.quantity }} ordered</span></div>} @empty {<p>No sales in this period.</p>}</section>
+        }
+      }
+    </main>
+  }
+  @if (category) {
+    <div class="modal-backdrop" (click)="closeDialog()">
+      <section
+        class="modal panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="category-title"
+        (click)="$event.stopPropagation()"
+      >
+        <h2 id="category-title">{{ category.id ? 'Edit' : 'Add' }} category</h2>
+        @if (error) {
+          <p class="error" role="alert">{{ error }}</p>
+        }
+        <form (ngSubmit)="save('categories', category, !!category.id, categorySaved)">
+          <label
+            >Name<input
+              name="name"
+              [(ngModel)]="category.name"
+              autofocus
+              required
+              minlength="2"
+              maxlength="80" /></label
+          ><label
+            >Description<textarea
+              name="description"
+              [(ngModel)]="category.description"
+              maxlength="300"
+            ></textarea></label
+          ><label
+            >Display order<input
+              name="sortOrder"
+              type="number"
+              min="0"
+              [(ngModel)]="category.sortOrder" /></label
+          ><label
+            ><input name="active" type="checkbox" [(ngModel)]="category.isActive" /> Active</label
+          >
+          <div class="modal-actions">
+            <button type="button" class="chip" (click)="category = null" aria-label="Cancel" title="Cancel" >Cancel</button
+            ><button class="button" [disabled]="busy" aria-label="Save" title="Save" >Save</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  }
+  @if (table) {
+    <div class="modal-backdrop" (click)="closeDialog()">
+      <section
+        class="modal panel table-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="table-title"
+        (click)="$event.stopPropagation()"
+      >
+        <h2 id="table-title">{{ table.id ? 'Edit' : 'Add' }} table</h2>
+        @if (error) {
+          <p class="error" role="alert">{{ error }}</p>
+        }
+        <form (ngSubmit)="save('tables', table, !!table.id, tableSaved)">
+          <label
+            >Label<input
+              name="label"
+              [(ngModel)]="table.label"
+              autofocus
+              required
+              minlength="2"
+              maxlength="50" /></label
+          ><label
+            ><input name="active" type="checkbox" [(ngModel)]="table.isActive" /> Active</label
+          >
+          <div class="modal-actions">
+            <button type="button" class="chip" (click)="table = null" aria-label="Cancel" title="Cancel" >Cancel</button
+            ><button class="button" [disabled]="busy" aria-label="Save" title="Save" >Save</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  }
+  @if (qr) {
+    <div class="modal-backdrop" (click)="closeDialog()">
+      <section
+        class="modal panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="qr-title"
+        (click)="$event.stopPropagation()"
+      >
+        <h2 id="qr-title">{{ qr.label }} QR code</h2>
+        <img [src]="'/api/v1/manage/tables/' + qr.id + '/qr'" [alt]="'QR code for ' + qr.label" />
+        <p>{{ qr.publicCode }}</p>
+        <button class="chip" (click)="copyQR()" aria-label="Copy link" title="Copy link" >Copy link</button>
+        <a class="button small" [href]="'/api/v1/manage/tables/' + qr.id + '/qr'" download
+           aria-label="Download QR" title="Download QR" >Download QR</a
+        >
+        <button class="chip" (click)="qr = null" autofocus aria-label="Close" title="Close" >Close</button>
+      </section>
+    </div>
+  }
+  @if (detail) {
+    <div class="modal-backdrop" (click)="closeDialog()">
+      <section
+        class="modal panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="order-title"
+        (click)="$event.stopPropagation()"
+      >
+        <h2 id="order-title">{{ detail.order.orderNumber }}</h2>
+        <p>
+          {{ detail.order.customerName }} · {{ detail.order.tableLabel }} ·
+          {{ detail.order.status }}
+        </p>
+        @for (item of detail.items; track $index) {
+          <div class="summary">
+            <span
+              >{{ item.quantity }} × {{ item.name }} {{ item.variant || '' }}
+              {{ item.note || '' }}</span
+            ><strong>{{ item.lineTotal | currency: 'IDR' : 'symbol' : '1.0-0' : 'id' }}</strong>
+          </div>
+        }
+        <div class="summary total">
+          <span>Total</span
+          ><strong>{{ detail.order.total | currency: 'IDR' : 'symbol' : '1.0-0' : 'id' }}</strong>
+        </div>
+        <p>Payment: {{ detail.order.paymentStatus }}</p>
+        <div class="modal-actions">
+          <button class="chip" (click)="detail = null" autofocus aria-label="Close" title="Close" >Close</button>
+          @if (detail.order.status === 'READY' && detail.order.paymentStatus === 'UNPAID') {
+            <button class="button" [disabled]="busy" (click)="confirmPayment(detail.order.id)" aria-label="Mark cash paid" title="Mark cash paid" >
+              Mark cash paid
+            </button>
+          }
+          @if (
+            next(detail.order.status) &&
+            (detail.order.status !== 'READY' || detail.order.paymentStatus === 'PAID')
+          ) {
+            <button
+              class="button"
+              [attr.aria-label]="'Move to ' + next(detail.order.status)" [attr.title]="'Move to ' + next(detail.order.status)"
+              (click)="
+                confirmStatus(detail.order.id, next(detail.order.status))
+              "
+            >
+              Move to {{ next(detail.order.status) }}
+            </button>
+          }
+          @if (
+            ['PENDING', 'CONFIRMED', 'PREPARING'].includes(detail.order.status) &&
+            detail.order.paymentStatus === 'UNPAID'
+          ) {
+            <button class="text-button" [disabled]="busy" (click)="confirmCancel(detail.order.id)" aria-label="Cancel order" title="Cancel order" >
+              Cancel order
+            </button>
+          }
+        </div>
+        <h3>Status history</h3>
+        @for (h of detail.history; track $index) {
+          <p>{{ h.toStatus }} · {{ h.createdAt | date: 'short' : '+0700' : 'id' }}</p>
+        }
+      </section>
+    </div>
+  }
+</div>
